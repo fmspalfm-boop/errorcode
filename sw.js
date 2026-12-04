@@ -1,6 +1,6 @@
-// 셀프개통 오류코드 v1.1 — 한 번 열면 신호가 약해도 열리게 저장해 둡니다.
+// 셀프개통 오류코드 v1.2 — 한 번 열면 신호가 약해도 열리게 저장해 둡니다.
 // 오류 데이터(errors.json)는 항상 최신을 먼저 받고, 안 되면 저장본을 씁니다.
-const CACHE = 'fm-errcode-v1.1';
+const CACHE = 'fm-errcode-v1.2';
 const SHELL = ['./', 'index.html', 'data/errors.json', 'brand/lockup-white.png', 'fonts/pretendard-sub.woff2',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {

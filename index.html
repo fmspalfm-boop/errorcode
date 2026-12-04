@@ -98,7 +98,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;strok
 .clr{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;border-radius:10px;color:var(--mu);font-size:20px}
 </style>
 <header class="top"><div class="wrap">
- <div class="tb"><button class="lg" id="home" aria-label="처음 화면으로"><img src="brand/lockup-white.png" alt="퍼스트모바일" width="135" height="30"><span>셀프개통 오류코드</span></button><span class="ver" id="ver">v1.1</span></div>
+ <div class="tb"><button class="lg" id="home" aria-label="처음 화면으로"><img src="brand/lockup-white.png" alt="퍼스트모바일" width="135" height="30"><span>셀프개통 오류코드</span></button><span class="ver" id="ver">v1.2</span></div>
  <form class="sch" id="sf" role="search">
   <svg class="ic"><use href="#i-search"/></svg>
   <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="코드나 화면 문구 일부 입력" aria-label="오류 검색">
@@ -253,7 +253,9 @@ function recent(){try{return JSON.parse(localStorage.getItem('fm-err-recent')||'
 function pushRecent(id){try{const r=[id,...recent().filter(x=>x!==id)].slice(0,5);localStorage.setItem('fm-err-recent',JSON.stringify(r))}catch(e){}}
 
 function npStatus(){
- const h=new Date().getHours();
+ const d=new Date(), h=d.getHours();
+ if(d.getDay()===0) return {off:true,t:'일요일은 개통이 안 돼요'};
+ if(h>=20) return {off:true,t:'오늘 개통 시간이 끝났어요'};
  if(h<9) return {off:true,t:'아직 개통 시간 전이에요'};
  if(h<10) return {off:false,t:'지금은 신규가입만 가능해요. 번호이동은 10시부터예요'};
  return {off:false,t:'지금 신규가입·번호이동 모두 가능해요'};
@@ -262,7 +264,7 @@ function npStatus(){
 function viewHome(){
  const st=npStatus(), rc=recent(), list=(rc.length?rc:PICKS).map(id=>byId[id]).filter(Boolean);
  app.innerHTML=`
- <div class="now ${st.off?'off':''}"><div class="nl">${ib('clock')}<div><b>${esc(st.t)}</b><span class="hrs"><em>신규가입 9시부터</em><em>번호이동 10시부터</em></span></div></div>
+ <div class="now ${st.off?'off':''}"><div class="nl">${ib('clock')}<div><b>${esc(st.t)}</b><span class="hrs"><em>신규가입 9~20시</em><em>번호이동 10~20시</em><em>일요일 불가</em></span></div></div>
  <a class="nr" href="tel:18332115" aria-label="고객센터 1833-2115로 전화하기"><span class="hd">${ic('cs')}</span><span><small>고객센터</small><b>1833-2115</b><i>09:00 ~ 18:00</i></span></a></div>
  <h2 class="lb">${ic('solve')}진행 단계로 찾기</h2>
  <div class="grid">${D.cats.map(c=>`<button class="cat" data-go="c-${c.id}">${ib(c.id)}<b>${esc(c.name)}</b><i>${cats[c.id].length}</i></button>`).join('')}</div>
@@ -271,7 +273,7 @@ function viewHome(){
  <h2 class="lb">${ic(rc.length?'recent':'star')}${rc.length?'최근 본 오류':'자주 찾는 오류'}${rc.length?'<button id="rcclr">지우기</button>':''}</h2>
  ${list.map(it=>row(it)).join('')}
  ${CS_CARD}
- <p class="foot">v1.1 · 오류 ${D.items.length}건 · ${esc(D.updated.replace(/-/g,'.'))} 기준<br>내용이 다르거나 새 오류가 보이면 고객센터에 알려주세요</p>`;
+ <p class="foot">v1.2 · 오류 ${D.items.length}건 · ${esc(D.updated.replace(/-/g,'.'))} 기준<br>내용이 다르거나 새 오류가 보이면 고객센터에 알려주세요</p>`;
  const b=$('#rcclr'); if(b) b.onclick=()=>{try{localStorage.removeItem('fm-err-recent')}catch(e){} viewHome()};
 }
 
